@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Aappoo</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #8EC5FC, #E0C3FC);
+      color: #222;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 70px 20px;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid #ddd;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-size: 3.2rem;
+      margin-bottom: 15px;
+    }
+    h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    p {
+      font-size: 1.2rem;
+      margin: 10px auto;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+    section {
+      padding: 70px 20px;
+    }
+    .fun-button {
+      margin: 15px 10px;
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #ff9966, #ff5e62);
+      border: none;
+      border-radius: 30px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: 0.3s;
+    }
+    .fun-button:hover {
+      background: linear-gradient(135deg, #ff5e62, #ff9966);
+      transform: scale(1.07);
+    }
+    footer {
+      margin: 40px 0;
+      font-size: 0.9rem;
+      color: #444;
+      padding: 25px;
+      background: rgba(255, 255, 255, 0.5);
+      border-top: 2px solid #ddd;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+    }
+    .hidden-message, .hidden-joke {
+      display: none;
+      font-size: 1.1rem;
+      margin-top: 20px;
+      color: #2c7;
+      font-weight: bold;
+    }
+    .hover-egg {
+      font-size: 0.95rem;
+      margin-top: 15px;
+      color: #555;
+      cursor: pointer;
+    }
+    .hover-egg:hover {
+      color: #e74c3c;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>To Aappoo 🙏</h1>
+    <p>This is just a small page I made to say thanks. You’ve given me advice, perspective, and time I’ve always appreciated (even if I didn’t say it enough).</p>
+  </header>
+
+  <section>
+    <h2>What I Value</h2>
+    <p>You’ve been more than family—you’ve been a guide. I respect you deeply, even if sometimes I act weird trying to be around you.</p>
+    <button class="fun-button" onclick="showSecret()">Click Me 👀</button>
+    <div class="hidden-message" id="secret-msg">Gotcha! 🎉 Thanks Aappoo — you’re cooler than you know.</div>
+    <div class="hover-egg" onclick="revealJoke()">(hover here if you're really curious 👇)</div>
+    <div class="hidden-joke" id="joke">Breaking News: Aappoo secretly owns 51% of this website’s shares 😂</div>
+  </section>
+
+  <section>
+    <h2>Fun Corner 🎲</h2>
+    <p>Because not everything has to be serious:</p>
+    <button class="fun-button" onclick="throwConfetti()">Throw Confetti 🎊</button>
+    <button class="fun-button" onclick="rickRoll()">Surprise Me 🤔</button>
+    <button class="fun-button" onclick="dadJoke()">Tell Me a Joke 😅</button>
+    <div class="hidden-message" id="dadjoke"></div>
+  </section>
+
+  <footer>
+    <p>Made with appreciation ✨</p>
+    <p>P.S. I didn’t make this all on my own 😏</p>
+    <p>⚖️ Official Disclaimer: This website is <strong>100% certified, patented, trademarked,</strong> and audited by the International Council of Aappoo Enterprises™. Unauthorized use may result in random nuggets of wisdom, unsolicited life advice, or a sudden ownership transfer to Aappoo Inc. 📈</p>
+  </footer>
+
+  <script>
+    function showSecret() {
+      document.getElementById("secret-msg").style.display = "block";
+    }
+
+    function revealJoke() {
+      document.getElementById("joke").style.display = "block";
+    }
+
+    function throwConfetti() {
+      for (let i = 0; i < 35; i++) {
+        let confetti = document.createElement("div");
+        confetti.innerHTML = "🎉";
+        confetti.style.position = "fixed";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.top = "-10vh";
+        confetti.style.fontSize = 24 + Math.random() * 12 + "px";
+        confetti.style.animation = `fall ${2 + Math.random() * 3}s linear forwards`;
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+
+    function rickRoll() {
+      window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ", "_blank");
+    }
+
+    function dadJoke() {
+      const jokes = [
+        "Why don’t skeletons fight each other? They don’t have the guts!",
+        "Why did the scarecrow win an award? Because he was outstanding in his field!",
+        "Aappoo fact: 90% of advice sounds cooler if you start with 'Back in my day…'",
+      ];
+      document.getElementById("dadjoke").innerText = jokes[Math.floor(Math.random() * jokes.length)];
+      document.getElementById("dadjoke").style.display = "block";
+    }
+
+    // Easter Egg 1: secret console message
+    console.log("Psst... the hidden name is: aappoo");
+
+    // Easter Egg 2: Konami code → alert
+    let konami = "";
+    document.addEventListener("keydown", (e) => {
+      konami += e.key;
+      if (konami.includes("ArrowUpArrowUpArrowDownArrowDownArrowLeftArrowRightArrowLeftArrowRightba")) {
+        alert("You unlocked the ultimate Aappoo Easter Egg! 🎮");
+        konami = "";
+      }
+    });
+  </script>
+
+  <style>
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+  </style>
+</body>
+</html>
